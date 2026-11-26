@@ -10,7 +10,7 @@ description: >-
 
 Build clean, executive-ready `.pptx` presentations in **DeckCraft** using master layouts, varied visual archetypes, and speaker notes.
 
-Read [references/slide-design-principles.md](./references/slide-design-principles.md) for layout archetypes and density rules, or [references/motion-and-shapes.md](./references/motion-and-shapes.md) only when the user requests Morph transitions, animations, or custom vector shapes.
+Read [references/slide-design-principles.md](./references/slide-design-principles.md) for layout archetypes and density rules, [references/automation-conventions.md](./references/automation-conventions.md) for coordinates, 0-based indexing, `.deckcraft` vs `.pptx`, and MCP startup rules, or [references/motion-and-shapes.md](./references/motion-and-shapes.md) only when the user requests Morph transitions, animations, or custom vector shapes.
 
 ## Workflow
 

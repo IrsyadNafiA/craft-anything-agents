@@ -1,0 +1,3 @@
+interface:
+  display_name: "WordCraft Author"
+  short_description: "Author structured .docx documents in WordCraft with real styles and inspect_document"

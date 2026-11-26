@@ -1,0 +1,5 @@
+interface:
+  display_name: "Grill with Docs"
+  short_description: "Interview a doc or deck design one question at a time and lock decisions"
+policy:
+  allow_implicit_invocation: false

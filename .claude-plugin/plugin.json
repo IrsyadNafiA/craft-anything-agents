@@ -1,8 +1,8 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-plugin.json",
   "name": "craft-anything-skills",
-  "version": "0.1.0",
-  "description": "Composable agent skills for the ArtCraft pure-Rust productivity suite (MVP: WordCraft and DeckCraft).",
+  "version": "0.2.0",
+  "description": "Composable agent skills for the ArtCraft pure-Rust productivity suite (WordCraft, DeckCraft, Main Flow, and Caveman token compression).",
   "author": {
     "name": "IrsyadNafiA",
     "url": "https://github.com/IrsyadNafiA/craft-anything-agents"
@@ -10,12 +10,19 @@
   "repository": "https://github.com/IrsyadNafiA/craft-anything-agents",
   "license": "MIT",
   "skills": [
-    "./.agents/skills/setup-artcraft",
-    "./.agents/skills/wordcraft-author",
-    "./.agents/skills/wordcraft-review",
-    "./.agents/skills/wordcraft-convert",
+    "./.agents/skills/ask-craft",
+    "./.agents/skills/caveman",
     "./.agents/skills/deckcraft-author",
+    "./.agents/skills/deckcraft-export",
     "./.agents/skills/deckcraft-visual-qa",
-    "./.agents/skills/deckcraft-export"
+    "./.agents/skills/grill-with-docs",
+    "./.agents/skills/implement",
+    "./.agents/skills/retro",
+    "./.agents/skills/setup-artcraft",
+    "./.agents/skills/to-spec",
+    "./.agents/skills/to-tickets",
+    "./.agents/skills/wordcraft-author",
+    "./.agents/skills/wordcraft-convert",
+    "./.agents/skills/wordcraft-review"
   ]
 }

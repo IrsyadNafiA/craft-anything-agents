@@ -1,26 +1,33 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "craft-anything-agents",
-  "version": "0.1.0",
-  "description": "Marketplace catalog for Craft Anything Agents (WordCraft, DeckCraft, and upcoming ArtCraft suite skills).",
+  "version": "0.2.0",
+  "description": "Marketplace catalog for Craft Anything Agents (WordCraft, DeckCraft, Main Flow, Caveman, and upcoming ArtCraft suite skills).",
   "owner": {
     "name": "IrsyadNafiA"
   },
   "plugins": [
     {
       "name": "craft-anything-skills",
-      "description": "Composable agent skills for WordCraft (.docx) and DeckCraft (.pptx) using MCP-first and CLI-fallback workflows.",
+      "description": "Composable agent skills for WordCraft (.docx), DeckCraft (.pptx), Main Flow orchestration, and Caveman token optimization.",
       "source": "./",
       "category": "productivity",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "skills": [
-        "./.agents/skills/setup-artcraft",
-        "./.agents/skills/wordcraft-author",
-        "./.agents/skills/wordcraft-review",
-        "./.agents/skills/wordcraft-convert",
+        "./.agents/skills/ask-craft",
+        "./.agents/skills/caveman",
         "./.agents/skills/deckcraft-author",
+        "./.agents/skills/deckcraft-export",
         "./.agents/skills/deckcraft-visual-qa",
-        "./.agents/skills/deckcraft-export"
+        "./.agents/skills/grill-with-docs",
+        "./.agents/skills/implement",
+        "./.agents/skills/retro",
+        "./.agents/skills/setup-artcraft",
+        "./.agents/skills/to-spec",
+        "./.agents/skills/to-tickets",
+        "./.agents/skills/wordcraft-author",
+        "./.agents/skills/wordcraft-convert",
+        "./.agents/skills/wordcraft-review"
       ]
     }
   ]

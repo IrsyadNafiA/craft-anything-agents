@@ -1,0 +1,3 @@
+interface:
+  display_name: "WordCraft Convert"
+  short_description: "Convert .docx/.md/.html/ODT/RTF/TeX to selectable-text PDF and run --strict checks"

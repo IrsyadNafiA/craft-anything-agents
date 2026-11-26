@@ -43,6 +43,8 @@ Run the requested export(s):
 Verify on disk before reporting success:
 - Command/tool completed with exit status `0` and zero errors.
 - Every expected output file exists and is non-empty.
-- For multi-slide image exports (PNG/JPEG), confirm the exported image count matches the deck's slide count.
+- For `.pptx` exports, re-open/check with `deckcraft-cli info <out.pptx>` to confirm slide count and titles match (keep `.deckcraft` as the lossless master source).
+- For PDF handouts, confirm `perPage` is one of `1 | 2 | 3 | 4 | 6 | 9`.
+- For multi-slide image exports (PNG/JPEG), confirm the exported image count matches the deck's slide count (use `file.export { all: true }` or `render --all`, never `convert`).
 
 Report all generated file paths, formats, and slide counts concisely.

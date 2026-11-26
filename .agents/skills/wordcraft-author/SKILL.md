@@ -10,7 +10,7 @@ description: >-
 
 Create clean, production-grade `.docx` documents in **WordCraft** using real semantic styles and closed-loop inspection.
 
-Read [references/document-structure-checklist.md](./references/document-structure-checklist.md) for layout and style standards, or [references/advanced-features.md](./references/advanced-features.md) only when the user requests mail merge, citations/bibliography, footnotes, or LaTeX math.
+Read [references/document-structure-checklist.md](./references/document-structure-checklist.md) for layout and style standards, [references/automation-conventions.md](./references/automation-conventions.md) for WordCraft caret/story guardrails and format limits, or [references/advanced-features.md](./references/advanced-features.md) only when the user requests mail merge, citations/bibliography, footnotes, or LaTeX math.
 
 ## Workflow
 

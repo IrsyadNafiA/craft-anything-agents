@@ -1,0 +1,5 @@
+interface:
+  display_name: "Caveman"
+  short_description: "Compress chat output tokens (~65-75%) while keeping .docx/.pptx prose formal"
+policy:
+  allow_implicit_invocation: false

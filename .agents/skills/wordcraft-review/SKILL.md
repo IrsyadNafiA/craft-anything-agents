@@ -34,8 +34,9 @@ If Track Changes or author attribution cannot be confirmed at runtime, **stop** 
 ### 3. Lock In Attribution & Track Changes
 
 Before applying the first edit:
-1. Verify/set author identity (`--author`, `review.setAuthor`, or `file.setAuthor` — never leave as generic default if identifiable attribution is available).
+1. Verify/set author identity (`--author`, `review.setAuthor`, or `file.setAuthor` — never leave as generic default if identifiable attribution is available). Under Restrict Editing, author changes and most `file.*` writes are refused; do not attempt to bypass protection.
 2. Enable `review.trackChanges` and verify in tool output/document state that Track Changes is **ON**.
+3. For whitespace/line-break cleanup without retyping, prefer `para.removeExtraSpaces` / `para.removeBlank` (`{"scope": "all"}`), which preserve tracked changes in one undo step.
 
 ### 4. Execute Multi-Pass Review
 

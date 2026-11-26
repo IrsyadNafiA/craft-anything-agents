@@ -1,0 +1,5 @@
+interface:
+  display_name: "Setup ArtCraft"
+  short_description: "Detect ArtCraft CLIs from user path and safely configure MCP servers"
+policy:
+  allow_implicit_invocation: false

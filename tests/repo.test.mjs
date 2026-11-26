@@ -25,16 +25,16 @@ function createMockCliFiles(dir, names) {
   }
 }
 
-test('repository validator passes cleanly', () => {
+test('repository validator passes cleanly for all 14 skills', () => {
   const out = execFileSync(process.execPath, [path.join(ROOT, 'scripts', 'validate-repo.mjs')], {
     cwd: ROOT,
     encoding: 'utf8',
   });
   assert.match(out, /All checks PASSED\./);
-  assert.match(out, /Promoted skills checked\s*:\s*7/);
+  assert.match(out, /Promoted skills checked\s*:\s*14/);
 });
 
-test('all 7 MVP skills exist flat under .agents/skills/ and setup-artcraft disables model invocation', () => {
+test('all 14 skills exist flat under .agents/skills/ and user-invoked skills sync disable-model-invocation + openai.yaml', () => {
   const skillsDir = path.join(ROOT, '.agents', 'skills');
   const entries = fs
     .readdirSync(skillsDir, { withFileTypes: true })
@@ -43,17 +43,47 @@ test('all 7 MVP skills exist flat under .agents/skills/ and setup-artcraft disab
     .sort();
 
   assert.deepEqual(entries, [
+    'ask-craft',
+    'caveman',
     'deckcraft-author',
     'deckcraft-export',
     'deckcraft-visual-qa',
+    'grill-with-docs',
+    'implement',
+    'retro',
     'setup-artcraft',
+    'to-spec',
+    'to-tickets',
     'wordcraft-author',
     'wordcraft-convert',
     'wordcraft-review',
   ]);
 
-  const setupSkill = fs.readFileSync(path.join(skillsDir, 'setup-artcraft', 'SKILL.md'), 'utf8');
-  assert.match(setupSkill, /disable-model-invocation:\s*true/);
+  const userInvoked = new Set([
+    'ask-craft',
+    'caveman',
+    'grill-with-docs',
+    'implement',
+    'retro',
+    'setup-artcraft',
+    'to-spec',
+    'to-tickets',
+  ]);
+
+  for (const skill of entries) {
+    const skillMd = fs.readFileSync(path.join(skillsDir, skill, 'SKILL.md'), 'utf8');
+    const openaiYaml = fs.readFileSync(
+      path.join(skillsDir, skill, 'agents', 'openai.yaml'),
+      'utf8',
+    );
+    if (userInvoked.has(skill)) {
+      assert.match(skillMd, /disable-model-invocation:\s*true/, `${skill} missing disable-model-invocation`);
+      assert.match(openaiYaml, /allow_implicit_invocation:\s*false/, `${skill} missing allow_implicit_invocation: false`);
+    } else {
+      assert.equal(/disable-model-invocation:\s*true/.test(skillMd), false, `${skill} should remain model-invoked`);
+      assert.equal(/allow_implicit_invocation:\s*false/.test(openaiYaml), false, `${skill} should allow implicit invocation`);
+    }
+  }
 });
 
 test('.claude-plugin manifests match .agents/skills/* and point to IrsyadNafiA/craft-anything-agents', () => {
@@ -68,7 +98,27 @@ test('.claude-plugin manifests match .agents/skills/* and point to IrsyadNafiA/c
   assert.equal(plugin.repository, 'https://github.com/IrsyadNafiA/craft-anything-agents');
   assert.equal(marketplace.name, 'craft-anything-agents');
   assert.equal(marketplace.plugins[0].name, 'craft-anything-skills');
+  assert.equal(plugin.skills.length, 14);
   assert.deepEqual([...plugin.skills].sort(), [...marketplace.plugins[0].skills].sort());
+});
+
+test('README.md and docs/workflows.md include Mermaid flows and Related & Credits attributions', () => {
+  const readme = fs.readFileSync(path.join(ROOT, 'README.md'), 'utf8');
+  const workflows = fs.readFileSync(path.join(ROOT, 'docs', 'workflows.md'), 'utf8');
+
+  assert.match(readme, /```mermaid/);
+  assert.match(workflows, /```mermaid/);
+  assert.match(readme, /## Related & Credits/);
+  for (const credit of [
+    'storytold/wordcraft',
+    'storytold/deckcraft',
+    'mattpocock/skills',
+    'rafaelghif/antigravity-agents-core',
+    'midasmatterhorn/artcraft-skills',
+    'JuliusBrussee/caveman',
+  ]) {
+    assert.ok(readme.includes(credit), `README.md missing credit for ${credit}`);
+  }
 });
 
 test('bridge MCP template forbids sandbox root flags and uses --connect', () => {

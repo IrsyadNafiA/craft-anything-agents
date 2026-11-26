@@ -1,0 +1,5 @@
+interface:
+  display_name: "Implement"
+  short_description: "Execute ArtCraft specs or tickets via WordCraft and DeckCraft with QA gates"
+policy:
+  allow_implicit_invocation: false

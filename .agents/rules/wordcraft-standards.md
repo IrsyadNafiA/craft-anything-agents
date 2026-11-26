@@ -7,8 +7,12 @@
 2. **Semantic Styles Over Manual Hacks:**
    - Use real WordCraft styles (`Title`, `Heading 1`, `Heading 2`, `Heading 3`, `Normal`, native lists, quote/code styles) rather than manually sizing bold paragraphs or stacking empty lines for page breaks.
 
-3. **Closed-Loop Verification:**
-   - Always run `inspect_document` after authoring or reviewing a `.docx` to confirm heading hierarchy, table integrity, tracked changes/comments, and layout hygiene before saving or exporting to PDF.
+3. **Caret & Story Safety:**
+   - Always call `insert.closeHeader` after `insert.header` / `insert.pageNumber` before writing body text or `references.toc`.
+   - Always call `caret.docEnd` after `insert_table` before inserting subsequent blocks.
 
-4. **Language Fidelity:**
-   - Author and copyedit target documents in the exact language requested by the user.
+4. **Closed-Loop Verification:**
+   - Always run `inspect_document` after authoring or reviewing a `.docx`, and run `file.strictReport {}` / `--strict` before delivering PDF/PNG exports.
+
+5. **Language Fidelity:**
+   - Author and copyedit target documents in the exact language requested by the user (never apply `/caveman` compression inside `.docx` content).

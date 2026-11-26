@@ -1,0 +1,3 @@
+interface:
+  display_name: "DeckCraft Visual QA"
+  short_description: "Render slides to PNG and audit overflow, overlap, contrast, and alignment in a loop"

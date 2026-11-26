@@ -112,7 +112,7 @@ for (const legacyDir of ['skills', 'examples']) {
   }
 }
 
-// 1. Validate .agents/skills/*
+// 1. Validate .agents/skills/* (SKILL.md + agents/openai.yaml)
 const skillsRoot = path.join(ROOT, '.agents', 'skills');
 const discoveredSkills = [];
 const skillNames = [];
@@ -124,8 +124,10 @@ if (!fs.existsSync(skillsRoot)) {
     if (!entry.isDirectory()) continue;
     const skillDir = path.join(skillsRoot, entry.name);
     const skillFile = path.join(skillDir, 'SKILL.md');
+    const openaiYamlFile = path.join(skillDir, 'agents', 'openai.yaml');
     const relSkillDir = `./.agents/skills/${entry.name}`;
     const relSkillFile = toPosix(path.relative(ROOT, skillFile));
+    const relOpenaiYaml = toPosix(path.relative(ROOT, openaiYamlFile));
 
     if (!fs.existsSync(skillFile)) {
       fail(`Skill directory missing SKILL.md: ${relSkillDir}`);
@@ -137,6 +139,8 @@ if (!fs.existsSync(skillsRoot)) {
 
     const content = fs.readFileSync(skillFile, 'utf8');
     const parsed = parseFrontmatter(content, relSkillFile);
+    let isUserInvokedOnly = false;
+
     if (parsed) {
       const { fields, totalLines } = parsed;
       if (!fields.name) {
@@ -152,10 +156,32 @@ if (!fs.existsSync(skillsRoot)) {
       if (!fields.description) {
         fail(`${relSkillFile}: frontmatter missing 'description'`);
       }
+      if (fields['disable-model-invocation'] === 'true') {
+        isUserInvokedOnly = true;
+      }
       if (totalLines > MAX_LINES_FAIL) {
         fail(`${relSkillFile}: ${totalLines} lines exceeds hard limit (${MAX_LINES_FAIL}) for progressive disclosure`);
       } else if (totalLines > MAX_LINES_WARN) {
         warn(`${relSkillFile}: ${totalLines} lines exceeds recommended target (${MAX_LINES_WARN})`);
+      }
+    }
+
+    if (!fs.existsSync(openaiYamlFile)) {
+      fail(`Skill missing Codex metadata: ${relOpenaiYaml}`);
+    } else {
+      const yamlRaw = fs.readFileSync(openaiYamlFile, 'utf8');
+      if (!/display_name:\s*".+"/.test(yamlRaw)) {
+        fail(`${relOpenaiYaml}: missing display_name`);
+      }
+      if (!/short_description:\s*".+"/.test(yamlRaw)) {
+        fail(`${relOpenaiYaml}: missing short_description`);
+      }
+      const hasDisallowImplicit = /allow_implicit_invocation:\s*false/.test(yamlRaw);
+      if (isUserInvokedOnly && !hasDisallowImplicit) {
+        fail(`${relOpenaiYaml}: SKILL.md sets disable-model-invocation: true, so openai.yaml must set allow_implicit_invocation: false`);
+      }
+      if (!isUserInvokedOnly && hasDisallowImplicit) {
+        fail(`${relOpenaiYaml}: sets allow_implicit_invocation: false without disable-model-invocation: true in SKILL.md`);
       }
     }
   }
@@ -310,7 +336,7 @@ for (const af of agentFiles) {
 }
 
 // 7. Ensure no unresolved <owner> placeholders remain in repo files
-const textFiles = walkFiles(ROOT).filter((f) => /\.(md|json|mjs|ps1|sh)$/i.test(f));
+const textFiles = walkFiles(ROOT).filter((f) => /\.(md|json|mjs|ps1|sh|yaml|yml)$/i.test(f));
 for (const tf of textFiles) {
   if (tf === __filename) continue;
   const rel = toPosix(path.relative(ROOT, tf));

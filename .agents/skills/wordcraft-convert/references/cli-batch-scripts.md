@@ -5,12 +5,13 @@ Patterns for headless conversion and automation using `wordcraft-cli`.
 ## 1. Single-File CLI Conversion
 
 ```bash
-wordcraft-cli convert input.docx output.pdf
+wordcraft-cli convert input.docx output.pdf --strict
+wordcraft-cli render input.docx page1.png --page 1 --scale 2 --strict
 wordcraft-cli convert draft.md draft.docx
 wordcraft-cli convert spec.docx spec.html
 ```
 
-Always check `wordcraft-cli --help` or `wordcraft-cli convert --help` at runtime for exact version-specific flags.
+Always check `wordcraft-cli --help` or `wordcraft-cli convert --help` at runtime for exact version-specific flags. Note: `--strict` (PDF/PNG only) writes nothing and exits `3` if a glyph cannot be drawn or a picture is missing/undecodable; `.doc` and `.mht` cannot be written.
 
 ## 2. Scripted Batch Jobs
 

@@ -1,46 +1,71 @@
 # ArtCraft Agent Workflows (`craft-anything-agents`)
 
-These `.agents/` skills turn AI agents into disciplined **WordCraft** and **DeckCraft** operators using a **Hybrid (MCP-first + CLI fallback)** execution model.
+These `.agents/` skills turn AI agents into disciplined **WordCraft** and **DeckCraft** operators using a **Hybrid (MCP-first + CLI fallback)** execution model and an end-to-end engineering alignment flow.
 
 ---
 
-## 1. End-to-End Pipelines
+## 1. The Main Flow (Idea to Verified Deliverable)
 
-### WordCraft Document Pipeline
-
-```text
-/setup-artcraft ──► wordcraft-author ──► wordcraft-review ──► wordcraft-convert
-  (once per repo)    (outline, styles,     (Track Changes +     (.docx / .md / .html
-                      inspect_document)     --author comments)    ──► selectable PDF)
+```mermaid
+flowchart LR
+  ASK["/ask-craft (Router)"] --> GRILL["/grill-with-docs (Align & Brief)"]
+  GRILL --> SPEC["/to-spec (Deliverable Spec)"]
+  SPEC --> TICKETS["/to-tickets (Atomic Slices)"]
+  TICKETS --> IMPL["/implement (Orchestrate & QA)"]
+  IMPL --> DOCS["WordCraft / DeckCraft Skills"]
+  DOCS --> RETRO["/retro (Improve Repo)"]
+  CAVE["/caveman (Optional Chat Token Compression)"] -. "chat only; .docx/.pptx prose stays formal" .-> IMPL
 ```
 
-- **New document:** `wordcraft-author` -> optional `wordcraft-review` -> `wordcraft-convert`
-- **Existing `.docx` edit or copyedit:** `wordcraft-review` (enforces Track Changes & attribution) -> `wordcraft-convert`
-
-### DeckCraft Presentation Pipeline
-
-```text
-/setup-artcraft ──► deckcraft-author ──► deckcraft-visual-qa ──► deckcraft-export
-  (once per repo)    (narrative, master     (render PNGs, vision     (.pptx, PDF slides/
-                      layouts, notes)        audit, fix & re-render)  handouts/notes, GIF)
-```
-
-- Always run `deckcraft-visual-qa` after `deckcraft-author` (or manual edits) before `deckcraft-export`.
+- **Simple tasks:** jump straight to `wordcraft-*` or `deckcraft-*`.
+- **Complex multi-chapter / multi-artifact projects:** run `/grill-with-docs` -> `/to-spec` -> `/to-tickets` -> `/implement` -> `/retro`.
 
 ---
 
-## 2. Hybrid Execution Model: MCP-First + CLI Fallback
+## 2. WordCraft Document Pipeline
 
-| Mode | When to Use | WordCraft Entry | DeckCraft Entry |
-| :--- | :--- | :--- | :--- |
-| **MCP Headless Sandboxed (Recommended)** | Automated document/deck generation, CI-safe file access, tracked reviews | `wordcraft-cli mcp --author "AI Agent" --automation-read-root <dir> --automation-write-root <dir>` | `deckcraft-cli mcp --automation-read-root <dir> --automation-write-root <dir>` |
-| **MCP Live GUI Bridge** | Co-editing a deck or document visibly open in the desktop app | `wordcraft-cli mcp --author "AI Agent" --connect <host:port>` | `deckcraft-cli mcp --connect 127.0.0.1:7990` |
-| **CLI Fallback (Headless)** | MCP server is not configured, or running batch conversions & scripted jobs | `wordcraft-cli commands`, `wordcraft-cli convert <in> <out>`, `wordcraft-cli run --script <job.json>` | `deckcraft-cli commands`, `deckcraft-cli describe <cmd>`, `deckcraft-cli run ...` |
+```mermaid
+flowchart LR
+  SETUP["/setup-artcraft (Once per Workspace)"] --> ROUTE{"New or Existing .docx?"}
+  ROUTE -- "New Document" --> AUTH["wordcraft-author (Styles + TOC)"]
+  ROUTE -- "Existing .docx" --> REV["wordcraft-review (Track Changes + --author)"]
+  AUTH --> INSP["Closed-Loop inspect_document + --strict"]
+  REV --> INSP
+  INSP --> CONV["wordcraft-convert (.docx / .md / .html -> PDF)"]
+```
+
+---
+
+## 3. DeckCraft Presentation Pipeline
+
+```mermaid
+flowchart LR
+  SETUP2["/setup-artcraft (Once per Workspace)"] --> DAUTH["deckcraft-author (Master-First + Speaker Notes)"]
+  DAUTH --> VQA["deckcraft-visual-qa (Render All PNGs + Bounds Audit)"]
+  VQA -- "Defects Found" --> FIX["Fix Bounds / Split Slide"]
+  FIX --> VQA
+  VQA -- "All Slides PASS" --> DEXP["deckcraft-export (.deckcraft, .pptx, PDF, PNG, GIF)"]
+```
+
+---
+
+## 4. Hybrid Execution Decision Flow
+
+```mermaid
+flowchart TD
+  START["Agent Task Starts"] --> MCP{"ArtCraft MCP Active?"}
+  MCP -- "Yes" --> MODE{"Which MCP Mode?"}
+  MODE -- "Headless (Recommended)" --> HS["wordcraft-cli / deckcraft-cli mcp + --automation-read-root + --automation-write-root"]
+  MODE -- "Live GUI Bridge" --> BR["mcp --connect HOST:PORT (Never mix with sandbox roots)"]
+  MCP -- "No" --> CLI{"CLI Binary Available?"}
+  CLI -- "Yes" --> CLIFB["CLI Fallback (commands, describe, run --script, convert)"]
+  CLI -- "No" --> RUNSETUP["Stop and Run /setup-artcraft"]
+```
+
+| Mode | WordCraft Entry | DeckCraft Entry |
+| :--- | :--- | :--- |
+| **MCP Headless Sandboxed (Recommended)** | `wordcraft-cli mcp --author "AI Agent" --automation-read-root <dir> --automation-write-root <dir>` | `deckcraft-cli mcp --automation-read-root <dir> --automation-write-root <dir>` |
+| **MCP Live GUI Bridge** | `wordcraft-cli mcp --author "AI Agent" --connect 127.0.0.1:7980` | `deckcraft-cli mcp --connect 127.0.0.1:7990` |
+| **CLI Fallback (Headless)** | `wordcraft-cli commands`, `wordcraft-cli convert <in> <out> --strict`, `wordcraft-cli run --script <job.json>` | `deckcraft-cli commands`, `deckcraft-cli describe <cmd>`, `deckcraft-cli render <deck> --all` |
 
 See [.agents/mcp_config.headless.example.json](../.agents/mcp_config.headless.example.json) and [.agents/mcp_config.bridge.example.json](../.agents/mcp_config.bridge.example.json) for ready-to-copy templates.
-
-### Critical Mode Rules
-
-1. **Never mix `--connect` with `--automation-read-root` or `--automation-write-root`.** Live GUI bridge sessions reject sandbox root flags.
-2. **Respect sandbox roots.** In headless sandboxed mode, keep all input files under `--automation-read-root` and all saved/exported files under `--automation-write-root` to avoid `automation path rejected` errors.
-3. **Discover commands at runtime.** Agents inspect live MCP tool schemas or run `wordcraft-cli commands` / `deckcraft-cli commands` + `deckcraft-cli describe <cmd>` rather than guessing command names.

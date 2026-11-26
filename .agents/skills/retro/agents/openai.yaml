@@ -1,0 +1,5 @@
+interface:
+  display_name: "Retro"
+  short_description: "Audit ArtCraft session friction and propose prioritized skill/rule fixes"
+policy:
+  allow_implicit_invocation: false

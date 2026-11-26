@@ -1,0 +1,3 @@
+interface:
+  display_name: "DeckCraft Export"
+  short_description: "Export verified DeckCraft decks to .pptx, PDF (slides/notes/handouts), PNG, or GIF"

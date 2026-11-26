@@ -23,8 +23,9 @@ Read [references/visual-qa-rubric.md](./references/visual-qa-rubric.md) for the 
 
 ### 2. Render All Slides to PNG
 
-Export every slide of the presentation to numbered PNG files (for example `slide-01.png`, `slide-02.png`, ...) in a scratch/QA directory.
+Export every slide of the presentation to numbered PNG files using `deckcraft-cli render <deck> --all` (writes `slide-01.png`, `slide-02.png`, ...) or `file.export { all: true }` in a scratch/QA directory (note: `deckcraft-cli convert` writes only slide 1 for PNG/JPEG).
 - Confirm the number of rendered PNG files matches the deck's total slide count.
+- Use `slide.colorAt` when verifying exact foreground/background contrast hex values.
 
 ### 3. Dual Inspection (Vision + Structural State)
 
