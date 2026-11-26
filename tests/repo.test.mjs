@@ -5,6 +5,11 @@ import os from 'node:os';
 import path from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { extractMermaidBlocks } from '../.agents/skills/mermaid-render/scripts/render-mermaid.mjs';
+import {
+  compareSemver,
+  selectReleaseAsset,
+} from '../.agents/skills/update-artcraft/scripts/update-artcraft.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -17,6 +22,14 @@ const CONFIGURE_MCP = path.join(
   'scripts',
   'configure-mcp.mjs',
 );
+const RENDER_MERMAID = path.join(
+  ROOT,
+  '.agents',
+  'skills',
+  'mermaid-render',
+  'scripts',
+  'render-mermaid.mjs',
+);
 
 function createMockCliFiles(dir, names) {
   fs.mkdirSync(dir, { recursive: true });
@@ -25,16 +38,16 @@ function createMockCliFiles(dir, names) {
   }
 }
 
-test('repository validator passes cleanly for all 14 skills', () => {
+test('repository validator passes cleanly for all 17 skills', () => {
   const out = execFileSync(process.execPath, [path.join(ROOT, 'scripts', 'validate-repo.mjs')], {
     cwd: ROOT,
     encoding: 'utf8',
   });
   assert.match(out, /All checks PASSED\./);
-  assert.match(out, /Promoted skills checked\s*:\s*14/);
+  assert.match(out, /Promoted skills checked\s*:\s*17/);
 });
 
-test('all 14 skills exist flat under .agents/skills/ and user-invoked skills sync disable-model-invocation + openai.yaml', () => {
+test('all 17 skills exist flat under .agents/skills/ and user-invoked skills sync disable-model-invocation + openai.yaml', () => {
   const skillsDir = path.join(ROOT, '.agents', 'skills');
   const entries = fs
     .readdirSync(skillsDir, { withFileTypes: true })
@@ -45,15 +58,18 @@ test('all 14 skills exist flat under .agents/skills/ and user-invoked skills syn
   assert.deepEqual(entries, [
     'ask-craft',
     'caveman',
+    'craft-template',
     'deckcraft-author',
     'deckcraft-export',
     'deckcraft-visual-qa',
     'grill-with-docs',
     'implement',
+    'mermaid-render',
     'retro',
     'setup-artcraft',
     'to-spec',
     'to-tickets',
+    'update-artcraft',
     'wordcraft-author',
     'wordcraft-convert',
     'wordcraft-review',
@@ -68,6 +84,7 @@ test('all 14 skills exist flat under .agents/skills/ and user-invoked skills syn
     'setup-artcraft',
     'to-spec',
     'to-tickets',
+    'update-artcraft',
   ]);
 
   for (const skill of entries) {
@@ -98,11 +115,11 @@ test('.claude-plugin manifests match .agents/skills/* and point to IrsyadNafiA/c
   assert.equal(plugin.repository, 'https://github.com/IrsyadNafiA/craft-anything-agents');
   assert.equal(marketplace.name, 'craft-anything-agents');
   assert.equal(marketplace.plugins[0].name, 'craft-anything-skills');
-  assert.equal(plugin.skills.length, 14);
+  assert.equal(plugin.skills.length, 17);
   assert.deepEqual([...plugin.skills].sort(), [...marketplace.plugins[0].skills].sort());
 });
 
-test('README.md and docs/workflows.md include Mermaid flows and Related & Credits attributions', () => {
+test('README.md and docs/workflows.md include Mermaid flows, PNG previews, and Related & Credits', () => {
   const readme = fs.readFileSync(path.join(ROOT, 'README.md'), 'utf8');
   const workflows = fs.readFileSync(path.join(ROOT, 'docs', 'workflows.md'), 'utf8');
 
@@ -119,6 +136,94 @@ test('README.md and docs/workflows.md include Mermaid flows and Related & Credit
   ]) {
     assert.ok(readme.includes(credit), `README.md missing credit for ${credit}`);
   }
+
+  const pngMagic = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+  for (const relPng of [
+    'docs/assets/overview-flow.png',
+    'docs/assets/workflow-01.png',
+    'docs/assets/workflow-02.png',
+    'docs/assets/workflow-03.png',
+    'docs/assets/workflow-04.png',
+  ]) {
+    const full = path.join(ROOT, relPng);
+    assert.equal(fs.existsSync(full), true, `Missing rendered flow PNG: ${relPng}`);
+    const head = fs.readFileSync(full).subarray(0, 8);
+    assert.equal(head.equals(pngMagic), true, `Invalid PNG header: ${relPng}`);
+  }
+});
+
+test('craft-template ships all 6 starter blueprints under resources/', () => {
+  const resDir = path.join(ROOT, '.agents', 'skills', 'craft-template', 'resources');
+  const files = fs.readdirSync(resDir).sort();
+  assert.deepEqual(files, [
+    'academic-report.md',
+    'business-proposal.md',
+    'executive-deck.md',
+    'poster-a3.md',
+    'sop-runbook.md',
+    'technical-spec.md',
+  ]);
+});
+
+test('render-mermaid.mjs extracts blocks, defaults to #FFFFFF, and respects --offline', () => {
+  const blocks = extractMermaidBlocks(fs.readFileSync(path.join(ROOT, 'docs', 'workflows.md'), 'utf8'));
+  assert.equal(blocks.length, 4);
+
+  const dryOut = execFileSync(
+    process.execPath,
+    [
+      RENDER_MERMAID,
+      '--from-markdown',
+      path.join(ROOT, 'README.md'),
+      '--out-dir',
+      os.tmpdir(),
+      '--prefix',
+      'overview-flow',
+      '--dry-run',
+    ],
+    { cwd: ROOT, encoding: 'utf8' },
+  );
+  assert.match(dryOut, /\[dry-run\] bg=#FFFFFF -> .*overview-flow\.png/);
+
+  const offlineErr = spawnSync(
+    process.execPath,
+    [
+      RENDER_MERMAID,
+      '--from-markdown',
+      path.join(ROOT, 'README.md'),
+      '--out-dir',
+      os.tmpdir(),
+      '--engine',
+      'mermaid-ink',
+      '--offline',
+    ],
+    { cwd: ROOT, encoding: 'utf8' },
+  );
+  assert.notEqual(offlineErr.status, 0);
+  assert.match(offlineErr.stderr, /--offline/);
+});
+
+test('update-artcraft.mjs semver comparison and release asset selection match storytold assets', () => {
+  assert.equal(compareSemver('v0.20.0', '0.19.1') > 0, true);
+  assert.equal(compareSemver('0.19.1', '0.19.1'), 0);
+
+  const sampleAssets = [
+    { name: 'wordcraft-0.19.1-windows-x64-portable.zip' },
+    { name: 'wordcraft-cli-0.19.1-macos-universal.zip' },
+    { name: 'wordcraft-0.19.1-linux-x86_64.tar.gz' },
+  ];
+  assert.equal(
+    selectReleaseAsset(sampleAssets, 'wordcraft', 'win32', 'x64')?.name,
+    'wordcraft-0.19.1-windows-x64-portable.zip',
+  );
+  assert.equal(
+    selectReleaseAsset(sampleAssets, 'wordcraft', 'darwin', 'arm64')?.name,
+    'wordcraft-cli-0.19.1-macos-universal.zip',
+  );
+  assert.equal(
+    selectReleaseAsset(sampleAssets, 'wordcraft', 'linux', 'x64')?.name,
+    'wordcraft-0.19.1-linux-x86_64.tar.gz',
+  );
 });
 
 test('bridge MCP template forbids sandbox root flags and uses --connect', () => {

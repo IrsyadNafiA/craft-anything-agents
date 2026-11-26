@@ -4,7 +4,7 @@ This repository provides composable, cross-agent skills (`SKILL.md` + `agents/op
 
 ## 1. Repository Layout
 
-- `.agents/skills/<skill-name>/` — Promoted skills (`setup-artcraft`, `caveman`, Main Flow `ask-craft`/`grill-with-docs`/`to-spec`/`to-tickets`/`implement`/`retro`, `wordcraft-*`, `deckcraft-*`), each with `SKILL.md`, `agents/openai.yaml`, and optional `references/` / `scripts/`.
+- `.agents/skills/<skill-name>/` — Promoted skills (`setup-artcraft`, `update-artcraft`, `caveman`, `craft-template`, `mermaid-render`, Main Flow `ask-craft`/`grill-with-docs`/`to-spec`/`to-tickets`/`implement`/`retro`, `wordcraft-*`, `deckcraft-*`), each with `SKILL.md`, `agents/openai.yaml`, and optional `references/` / `resources/` / `scripts/`.
 - `.agents/rules/` — Concise workspace rules automatically loaded by Antigravity (`artcraft-safety.md`, `wordcraft-standards.md`, `deckcraft-standards.md`). Each rule file must stay under 24,000 bytes.
 - `.agents/agents/` — Specialized subagent definitions (`doc-reviewer.md`, `deck-visual-auditor.md`).
 - `.agents/mcp_config.headless.example.json` & `.agents/mcp_config.bridge.example.json` — Reference MCP templates.

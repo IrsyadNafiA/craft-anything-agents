@@ -1,0 +1,3 @@
+interface:
+  display_name: "Mermaid Render"
+  short_description: "Render Mermaid flows to white-background (#FFFFFF) PNGs for WordCraft and DeckCraft"

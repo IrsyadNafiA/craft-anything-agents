@@ -1,0 +1,5 @@
+interface:
+  display_name: "Update ArtCraft"
+  short_description: "Check and update ArtCraft CLI binaries and craft-anything-agents skills"
+policy:
+  allow_implicit_invocation: false

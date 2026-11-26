@@ -15,6 +15,8 @@ Execute an agreed ArtCraft deliverable specification (`docs/specs/*.md`) or tick
 
 1. **Respect the Spec:** Never alter locked Single Source of Truth numbers, pinouts, BoM totals, or constraints silently. If a spec gap appears, stop and ask the user (or `/grill-with-docs`).
 2. **Delegate by App & Stage:**
+   - Templates & blueprints -> follow `craft-template` (`.dotx`/`.potx`/`.thmx` or `./resources/`).
+   - Flow diagrams -> whenever a Mermaid flow is created, render a white-background (`#FFFFFF`) PNG via `mermaid-render` and embed it into the `.docx`/`.pptx`.
    - `.docx` authoring -> follow `wordcraft-author` (`inspect_document` + `caret.docEnd` after tables + `insert.closeHeader` after headers/footers).
    - Existing `.docx` edits -> follow `wordcraft-review` (`review.trackChanges` + `--author`).
    - Format export -> follow `wordcraft-convert` (`file.strictReport {}` / `--strict` before delivering PDF/PNG).

@@ -1,0 +1,3 @@
+interface:
+  display_name: "Craft Template"
+  short_description: "Start from 6 ArtCraft blueprints, fill .dotx/.potx/.thmx templates, or save templates"

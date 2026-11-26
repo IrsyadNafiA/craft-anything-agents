@@ -39,6 +39,7 @@ Always establish the presentation foundation **before** populating individual sl
 1. Configure theme colors, typography pairing, slide size, and footer/slide-number placeholders.
 2. Select and use **master layouts** and their inherited placeholders rather than manually drawing raw text boxes on blank slides for standard structures.
 3. Keep text concise inside placeholders (aim for <= 6–8 words per bullet, >= 30% whitespace).
+4. **Templates & Diagrams:** Use `craft-template` when starting from a blueprint (e.g., Executive Deck or Poster A3) or a user `.potx`/`.thmx`/`.deckcraft` template. Whenever adding a Mermaid process/architecture diagram, render it to a white-background (`#FFFFFF`) PNG via `mermaid-render` first and embed via `insert_picture`.
 
 ### 5. Mandatory Speaker Notes
 

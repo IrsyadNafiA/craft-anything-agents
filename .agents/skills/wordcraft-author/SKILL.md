@@ -39,6 +39,7 @@ Before writing content into the document:
 - Configure headers, footers, page numbers, and Table of Contents where appropriate for multi-page documents.
 - Format tables with explicit header rows, readable column widths, and consistent cell padding.
 - Keep paragraphs scannable: lead sections with clear topic sentences and use lists or comparison tables instead of walls of text.
+- **Templates & Diagrams:** If starting from a standard blueprint or user `.dotx` template, use `craft-template`. Whenever a Mermaid flow is included, render it to a white-background (`#FFFFFF`) PNG via `mermaid-render` and embed it with `insert.picture` instead of leaving plain Mermaid code alone.
 
 ### 5. Closed-Loop Verification (`inspect_document`)
 

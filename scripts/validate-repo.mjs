@@ -83,7 +83,7 @@ function checkRelativeLinks(filePath) {
   const relFile = toPosix(path.relative(ROOT, filePath));
   const raw = fs.readFileSync(filePath, 'utf8');
   const cleaned = stripFencedCodeBlocks(raw);
-  const linkRe = /(?<!!)\[[^\]]+\]\(([^)]+)\)/g;
+  const linkRe = /!?\[[^\]]+\]\(([^)]+)\)/g;
 
   for (const match of cleaned.matchAll(linkRe)) {
     const rawTarget = match[1].trim();

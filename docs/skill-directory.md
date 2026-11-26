@@ -1,26 +1,34 @@
 # Skill, Rule & Subagent Directory
 
-Complete index of promoted capabilities in **`craft-anything-agents`** under `.agents/`.
+Complete index of all **17 promoted skills**, **3 workspace rules**, and **2 subagents** in **`craft-anything-agents`** under `.agents/`.
 
 ## 1. Skills (`.agents/skills/`)
 
-### Setup & Token Optimization (User-Invoked)
+### Setup, Maintenance & Token Optimization (User-Invoked)
 
 | Skill | Invocation | Purpose |
 | :--- | :--- | :--- |
 | [setup-artcraft](../.agents/skills/setup-artcraft/SKILL.md) | User-invoked (`/setup-artcraft`) | Accept user ArtCraft path, auto-detect `wordcraft-cli` / `deckcraft-cli` via `configure-mcp.mjs`, safely merge MCP config, and verify runtime command discovery. |
+| [update-artcraft](../.agents/skills/update-artcraft/SKILL.md) | User-invoked (`/update-artcraft`) | Check & update `wordcraft-cli` / `deckcraft-cli` from `storytold/*` GitHub Releases (with SHA-256 & `.old` backup) and update `craft-anything-agents` skills. |
 | [caveman](../.agents/skills/caveman/SKILL.md) | User-invoked (`/caveman`) | Compress chat output tokens (~65–75%) via `lite`/`full`/`ultra` modes while keeping `.docx`, `.pptx`, paths, and code formal. |
 
 ### The Main Flow — Planning & Execution (User-Invoked)
 
 | Skill | Invocation | Purpose |
 | :--- | :--- | :--- |
-| [ask-craft](../.agents/skills/ask-craft/SKILL.md) | User-invoked (`/ask-craft`) | Route any document, slide, review, or setup goal to the best starting skill and pipeline. |
+| [ask-craft](../.agents/skills/ask-craft/SKILL.md) | User-invoked (`/ask-craft`) | Route any document, slide, review, template, Mermaid PNG, or update goal to the best starting skill and pipeline. |
 | [grill-with-docs](../.agents/skills/grill-with-docs/SKILL.md) | User-invoked (`/grill-with-docs`) | Interrogate an ArtCraft doc/deck design one question at a time and lock invariants in `docs/briefs/`. |
 | [to-spec](../.agents/skills/to-spec/SKILL.md) | User-invoked (`/to-spec`) | Turn grilled decisions into a structured ArtCraft deliverable specification (`docs/specs/`). |
 | [to-tickets](../.agents/skills/to-tickets/SKILL.md) | User-invoked (`/to-tickets`) | Break a large deliverable spec into ordered, atomic vertical-slice tickets (`docs/tickets/`). |
-| [implement](../.agents/skills/implement/SKILL.md) | User-invoked (`/implement`) | Execute an ArtCraft spec or ticket graph via WordCraft/DeckCraft skills with mandatory QA gates. |
+| [implement](../.agents/skills/implement/SKILL.md) | User-invoked (`/implement`) | Execute an ArtCraft spec or ticket graph via WordCraft/DeckCraft/Template/Mermaid skills with mandatory QA gates. |
 | [retro](../.agents/skills/retro/SKILL.md) | User-invoked (`/retro`) | Audit post-session ArtCraft friction and propose prioritized fixes to skills, rules, or scripts. |
+
+### Templating & Visual Diagrams (Model-Invoked)
+
+| Skill | Invocation | Purpose |
+| :--- | :--- | :--- |
+| [craft-template](../.agents/skills/craft-template/SKILL.md) | Model-invoked | Start from 6 starter blueprints, fill user `.dotx`/`.potx`/`.thmx`/`.deckcraft` templates (BYOT), or save reusable templates (`file.saveTemplate`). |
+| [mermaid-render](../.agents/skills/mermaid-render/SKILL.md) | Model-invoked | Automatically render Mermaid flow diagrams to high-DPI white-background (`#FFFFFF`) PNGs for `.docx`, `.pptx`, and docs. |
 
 ### WordCraft — `.docx` Documents (Model-Invoked)
 
@@ -44,7 +52,7 @@ Complete index of promoted capabilities in **`craft-anything-agents`** under `.a
 
 | Rule | Scope |
 | :--- | :--- |
-| [artcraft-safety.md](../.agents/rules/artcraft-safety.md) | Hybrid MCP-first + CLI fallback, runtime command discovery, `--connect` vs. sandbox root exclusivity, and read/write root boundaries. |
+| [artcraft-safety.md](../.agents/rules/artcraft-safety.md) | Hybrid MCP-first + CLI fallback, runtime discovery, `--connect` vs. sandbox roots, read/write roots, and white-BG Mermaid PNG generation. |
 | [wordcraft-standards.md](../.agents/rules/wordcraft-standards.md) | Mandatory Track Changes + attribution, semantic styles, `insert.closeHeader`/`caret.docEnd` safety, `inspect_document` + `--strict` loop, and formal prose guardrail. |
 | [deckcraft-standards.md](../.agents/rules/deckcraft-standards.md) | Master-first slide construction, 0-based indexing & `.deckcraft` master format, speaker notes, and closed-loop PNG Visual QA before export. |
 

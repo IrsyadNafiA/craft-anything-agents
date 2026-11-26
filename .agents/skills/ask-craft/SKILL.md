@@ -15,6 +15,9 @@ Route the user to the right skill or pipeline in `craft-anything-agents` based o
 | User Situation | Recommended First Skill | Full Pipeline |
 | :--- | :--- | :--- |
 | First time on this machine/repo; MCP/CLIs not wired | `/setup-artcraft` | `/setup-artcraft` -> target workflow |
+| Check for or apply updates to WordCraft/DeckCraft CLIs or skills | `/update-artcraft` | `/update-artcraft` |
+| Starting from a reusable blueprint or user `.dotx`/`.potx`/`.thmx` template | `craft-template` | `craft-template` -> `wordcraft-author` / `deckcraft-author` |
+| Rendering Mermaid flow diagrams to white-background PNGs | `mermaid-render` | `mermaid-render` -> embed in `.docx` / `.pptx` |
 | Complex report, proposal, or multi-deliverable project with open decisions | `/grill-with-docs` | `/grill-with-docs` -> `/to-spec` -> `/to-tickets` -> `/implement` -> `/retro` |
 | Requirements already clear; creating a new `.docx` | `wordcraft-author` | `wordcraft-author` -> `wordcraft-review` -> `wordcraft-convert` |
 | Editing, proofreading, or commenting on an existing `.docx` | `wordcraft-review` | `wordcraft-review` (Track Changes) -> `wordcraft-convert` |
