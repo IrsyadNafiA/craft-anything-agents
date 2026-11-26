@@ -1,58 +1,57 @@
 ---
 name: setup-artcraft
 description: >-
-  Configure this workspace for ArtCraft skills: verify wordcraft-cli and
-  deckcraft-cli binaries, set up MCP servers (headless sandboxed or live GUI
-  bridge) with safe read/write roots and author attribution, and validate runtime
-  command discovery. Run once before first use of WordCraft or DeckCraft skills.
+  Configure this workspace for ArtCraft skills: accept the user's ArtCraft
+  installation or binary path, auto-detect wordcraft-cli and deckcraft-cli,
+  safely merge MCP server settings (headless sandboxed or live GUI bridge), and
+  verify runtime command discovery. Run once before first use of WordCraft or
+  DeckCraft skills.
 disable-model-invocation: true
 ---
 
 # Setup ArtCraft
 
-Configure WordCraft and DeckCraft for reliable MCP-first execution with CLI fallback.
+Configure **WordCraft** and **DeckCraft** for reliable MCP-first execution with CLI fallback using [scripts/configure-mcp.mjs](./scripts/configure-mcp.mjs).
 
-Read [references/mcp-and-cli-reference.md](./references/mcp-and-cli-reference.md) when you need exact flag combinations, harness config paths, or troubleshooting details.
+Read [references/mcp-and-cli-reference.md](./references/mcp-and-cli-reference.md) only when you need flag matrices, custom harness paths, or troubleshooting details.
+
+## Token-Efficiency Rule
+
+**Do NOT run recursive filesystem searches as an LLM to hunt for ArtCraft binaries.** Ask the user once for their ArtCraft path and let [scripts/configure-mcp.mjs](./scripts/configure-mcp.mjs) perform the bounded local lookup.
 
 ## Steps
 
-### 1. Detect ArtCraft Binaries
+### 1. Quick PATH Check & Single Path Prompt
 
-Check whether `wordcraft-cli`, `deckcraft-cli`, `wordcraft`, and `deckcraft` are installed and discoverable on `PATH` (or at user-specified paths).
+1. Run a fast lookup on `PATH` for `wordcraft-cli` and `deckcraft-cli` (for example `Get-Command wordcraft-cli, deckcraft-cli` or `which wordcraft-cli deckcraft-cli`).
+2. If either binary is missing from `PATH` (or the user wants a specific install location), ask the user **in one concise prompt** for:
+   - Their **ArtCraft folder or binary path** (e.g., `C:\Program Files\ArtCraft`, `~/artcraft`, or direct `.exe` paths).
+   - Tell them the smart defaults that will be applied automatically unless they want overrides:
+     - **Mode:** `Headless Sandboxed` (`--author "AI Agent"`, `--read-root <cwd>`, `--write-root <cwd>/out`) — or specify `Live GUI Bridge` (`--mode bridge`).
+     - **Target Harness:** `antigravity` (`~/.gemini/config/mcp_config.json`) — or specify `claude-code`, `claude-desktop`, `cursor`, or a custom `--config` path.
+   - If the user does not have ArtCraft installed yet, offer install via ArtCraft Launcher (`storytold/craft-launcher` / `getartcraft.com`) or `cargo build --release` from `storytold/wordcraft` & `storytold/deckcraft`, and stop without writing fake paths.
 
-- If any CLI binary is missing, stop and ask the user whether to:
-  1. Install via ArtCraft Launcher (`storytold/craft-launcher` / `getartcraft.com`) or provide the custom binary path, or
-  2. Build from source (`storytold/wordcraft` and `storytold/deckcraft` via `cargo build --release`).
-- Do **not** invent placeholder paths that do not exist on disk.
+### 2. Run Bundled Auto-Configurator
 
-### 2. Choose Execution Mode
+Run [scripts/configure-mcp.mjs](./scripts/configure-mcp.mjs) with the user-provided path (use `--dry-run` first if the user wants to preview before writing):
 
-Ask the user which MCP mode to configure (recommend **Headless Sandboxed** as the default):
+```bash
+node .agents/skills/setup-artcraft/scripts/configure-mcp.mjs --artcraft-path "<USER_PATH>"
+```
 
-1. **Headless Sandboxed (Recommended):**
-   - Runs `wordcraft-cli mcp` and `deckcraft-cli mcp` in memory with explicit `--automation-read-root` and `--automation-write-root` directories.
-   - Pass `--author "<Reviewer Name>"` (for example `"AI Agent"`) to `wordcraft-cli mcp` so tracked changes and comments are cleanly attributed.
-2. **Live GUI Bridge:**
-   - Attaches `mcp --connect <HOST:PORT>` (for example `127.0.0.1:7990` for DeckCraft) to an already-running desktop app instance with bridge mode enabled.
-   - **CRITICAL:** Never combine `--connect` with `--automation-read-root` or `--automation-write-root` — bridged desktop sessions reject sandbox root flags.
+- Pass `--wordcraft-bin` / `--deckcraft-bin` if the user supplied separate executable paths, and add `--mode bridge` or `--harness <name>` only if requested.
+- **Safety Guarantees:** The script merges non-destructively into existing `mcpServers`, creates a `.bak` backup before overwriting an existing config, supports partial setup if only one CLI is installed, and rejects combining `--mode bridge` with `--read-root` / `--write-root`.
 
-### 3. Write or Update MCP Configuration
+### 3. Verify Runtime Access
 
-1. Identify the user's target agent harness config (for example project `.mcp.json`, Claude Desktop config, or Antigravity `mcp_config.json` — see [references/mcp-and-cli-reference.md](./references/mcp-and-cli-reference.md)).
-2. Create the target read/write workspace directories if using Headless Sandboxed mode (e.g., `./docs`, `./decks`, `./out`), using absolute paths in the MCP config.
-3. Merge the `wordcraft` and `deckcraft` entries into `mcpServers` without overwriting unrelated servers. Start from the templates in [mcp_config.headless.example.json](../../mcp_config.headless.example.json) or [mcp_config.bridge.example.json](../../mcp_config.bridge.example.json).
+Run non-destructive checks against whichever binaries were configured:
 
-### 4. Verify Runtime Access
+- `"<wordcraft-cli-path>" --help`
+- `"<deckcraft-cli-path>" commands` and `"<deckcraft-cli-path>" describe slide.new`
 
-Run non-destructive discovery checks for each available CLI:
+### 4. Report Ready State
 
-- `wordcraft-cli --help` (confirm binary responds)
-- `deckcraft-cli commands` and `deckcraft-cli describe slide.new` (confirm runtime command introspection works)
-- If MCP is active in the current session, list available WordCraft/DeckCraft MCP tools and verify `inspect_document` (or equivalent read-only inspection tool) is exposed.
-
-### 5. Report Ready State
-
-Summarize for the user:
-- Which binaries were found (and versions/paths).
-- Which mode was configured (`Headless Sandboxed` with exact read/write roots and `--author`, or `Live GUI Bridge` with host:port).
-- Which config file was updated and whether an agent restart/reload is needed for MCP changes to take effect.
+Summarize concisely from the script output:
+- Resolved paths for `wordcraft-cli` and/or `deckcraft-cli` (plus any missing binary).
+- Configured mode (`headless` with exact read/write roots and `--author`, or `bridge` with host:port).
+- Updated config path and `.bak` backup path (if created), reminding the user to reload/restart their AI harness to activate the MCP servers.

@@ -3,12 +3,27 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT = path.resolve(__dirname, '..');
+const CONFIGURE_MCP = path.join(
+  ROOT,
+  '.agents',
+  'skills',
+  'setup-artcraft',
+  'scripts',
+  'configure-mcp.mjs',
+);
+
+function createMockCliFiles(dir, names) {
+  fs.mkdirSync(dir, { recursive: true });
+  for (const name of names) {
+    fs.writeFileSync(path.join(dir, name), 'mock-binary', 'utf8');
+  }
+}
 
 test('repository validator passes cleanly', () => {
   const out = execFileSync(process.execPath, [path.join(ROOT, 'scripts', 'validate-repo.mjs')], {
@@ -90,5 +105,204 @@ test('install.ps1 supports -DryRun without modifying target directory', { skip: 
     assert.equal(fs.existsSync(path.join(tmpTarget, '.agents')), false);
   } finally {
     fs.rmSync(tmpTarget, { recursive: true, force: true });
+  }
+});
+
+test('configure-mcp.mjs auto-discovers binaries, backs up existing config, and merges safely', () => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'craft-mcp-merge-'));
+  try {
+    const artcraftRoot = path.join(tmp, 'ArtCraft');
+    const binDir = path.join(artcraftRoot, 'bin');
+    createMockCliFiles(binDir, ['wordcraft-cli.exe', 'wordcraft-cli', 'deckcraft-cli.exe', 'deckcraft-cli']);
+
+    const configPath = path.join(tmp, 'mcp_config.json');
+    const initial = {
+      theme: 'keep-me',
+      mcpServers: {
+        existing: { command: 'demo-mcp', args: ['serve'] },
+      },
+    };
+    fs.writeFileSync(configPath, JSON.stringify(initial, null, 2), 'utf8');
+
+    const readRoot = path.join(tmp, 'in');
+    const writeRoot = path.join(tmp, 'out');
+    const out = execFileSync(
+      process.execPath,
+      [
+        CONFIGURE_MCP,
+        '--artcraft-path',
+        artcraftRoot,
+        '--config',
+        configPath,
+        '--read-root',
+        readRoot,
+        '--write-root',
+        writeRoot,
+        '--author',
+        'Reviewer Bot',
+        '--no-path-fallback',
+      ],
+      { cwd: ROOT, encoding: 'utf8' },
+    );
+
+    assert.match(out, /ArtCraft MCP Configurator \(APPLIED\)/);
+    assert.equal(fs.existsSync(`${configPath}.bak`), true);
+    assert.deepEqual(JSON.parse(fs.readFileSync(`${configPath}.bak`, 'utf8')), initial);
+
+    const updated = JSON.parse(fs.readFileSync(configPath, 'utf8'));
+    assert.equal(updated.theme, 'keep-me');
+    assert.deepEqual(updated.mcpServers.existing, initial.mcpServers.existing);
+    assert.ok(updated.mcpServers.wordcraft.command.startsWith(binDir));
+    assert.deepEqual(updated.mcpServers.wordcraft.args, [
+      'mcp',
+      '--author',
+      'Reviewer Bot',
+      '--automation-read-root',
+      path.resolve(readRoot),
+      '--automation-write-root',
+      path.resolve(writeRoot),
+    ]);
+    assert.ok(updated.mcpServers.deckcraft.command.startsWith(binDir));
+    assert.deepEqual(updated.mcpServers.deckcraft.args, [
+      'mcp',
+      '--automation-read-root',
+      path.resolve(readRoot),
+      '--automation-write-root',
+      path.resolve(writeRoot),
+    ]);
+    assert.equal(fs.existsSync(readRoot), true);
+    assert.equal(fs.existsSync(writeRoot), true);
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+});
+
+test('configure-mcp.mjs supports partial discovery when only one CLI is installed', () => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'craft-mcp-partial-'));
+  try {
+    const artcraftRoot = path.join(tmp, 'WordOnly');
+    createMockCliFiles(path.join(artcraftRoot, 'nested'), ['wordcraft-cli.exe', 'wordcraft-cli']);
+    const configPath = path.join(tmp, 'mcp_config.json');
+
+    const out = execFileSync(
+      process.execPath,
+      [
+        CONFIGURE_MCP,
+        '--artcraft-path',
+        artcraftRoot,
+        '--config',
+        configPath,
+        '--read-root',
+        tmp,
+        '--write-root',
+        path.join(tmp, 'out'),
+        '--no-path-fallback',
+      ],
+      { cwd: ROOT, encoding: 'utf8' },
+    );
+
+    assert.match(out, /Missing\s*:\s*deckcraft-cli/);
+    const updated = JSON.parse(fs.readFileSync(configPath, 'utf8'));
+    assert.ok(updated.mcpServers.wordcraft);
+    assert.equal(updated.mcpServers.deckcraft, undefined);
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+});
+
+test('configure-mcp.mjs enforces bridge safety and rejects mixing --mode bridge with sandbox roots', () => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'craft-mcp-bridge-'));
+  try {
+    const artcraftRoot = path.join(tmp, 'ArtCraft');
+    createMockCliFiles(artcraftRoot, ['wordcraft-cli.exe', 'wordcraft-cli', 'deckcraft-cli.exe', 'deckcraft-cli']);
+    const configPath = path.join(tmp, 'mcp_config.json');
+
+    execFileSync(
+      process.execPath,
+      [
+        CONFIGURE_MCP,
+        '--artcraft-path',
+        artcraftRoot,
+        '--config',
+        configPath,
+        '--mode',
+        'bridge',
+        '--no-path-fallback',
+      ],
+      { cwd: ROOT, encoding: 'utf8' },
+    );
+
+    const raw = fs.readFileSync(configPath, 'utf8');
+    const updated = JSON.parse(raw);
+    assert.ok(updated.mcpServers.wordcraft.args.includes('--connect'));
+    assert.ok(updated.mcpServers.deckcraft.args.includes('--connect'));
+    assert.equal(raw.includes('--automation-read-root'), false);
+    assert.equal(raw.includes('--automation-write-root'), false);
+
+    const conflict = spawnSync(
+      process.execPath,
+      [
+        CONFIGURE_MCP,
+        '--artcraft-path',
+        artcraftRoot,
+        '--config',
+        configPath,
+        '--mode',
+        'bridge',
+        '--read-root',
+        tmp,
+        '--no-path-fallback',
+      ],
+      { cwd: ROOT, encoding: 'utf8' },
+    );
+    assert.notEqual(conflict.status, 0);
+    assert.match(conflict.stderr, /Never combine --mode bridge/);
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+});
+
+test('configure-mcp.mjs supports --dry-run and fails cleanly when no binaries are found', () => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'craft-mcp-dry-'));
+  try {
+    const artcraftRoot = path.join(tmp, 'ArtCraft');
+    createMockCliFiles(artcraftRoot, ['deckcraft-cli.exe', 'deckcraft-cli']);
+    const configPath = path.join(tmp, 'mcp_config.json');
+
+    const dryOut = execFileSync(
+      process.execPath,
+      [
+        CONFIGURE_MCP,
+        '--artcraft-path',
+        artcraftRoot,
+        '--config',
+        configPath,
+        '--dry-run',
+        '--no-path-fallback',
+      ],
+      { cwd: ROOT, encoding: 'utf8' },
+    );
+    assert.match(dryOut, /DRY RUN/);
+    assert.equal(fs.existsSync(configPath), false);
+
+    const emptyDir = path.join(tmp, 'Empty');
+    fs.mkdirSync(emptyDir, { recursive: true });
+    const missing = spawnSync(
+      process.execPath,
+      [
+        CONFIGURE_MCP,
+        '--artcraft-path',
+        emptyDir,
+        '--config',
+        configPath,
+        '--no-path-fallback',
+      ],
+      { cwd: ROOT, encoding: 'utf8' },
+    );
+    assert.notEqual(missing.status, 0);
+    assert.match(missing.stderr, /Neither wordcraft-cli nor deckcraft-cli was found/);
+    assert.equal(fs.existsSync(configPath), false);
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
   }
 });

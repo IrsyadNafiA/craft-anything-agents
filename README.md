@@ -48,7 +48,7 @@ claude plugin install craft-anything-skills@craft-anything-agents
 
 ## First-Time Setup (`/setup-artcraft`)
 
-Run **`/setup-artcraft`** once per machine or project to detect `wordcraft-cli` and `deckcraft-cli` and configure MCP:
+Run **`/setup-artcraft`** once per machine or project — paste your ArtCraft folder or binary path and [configure-mcp.mjs](./.agents/skills/setup-artcraft/scripts/configure-mcp.mjs) will auto-detect `wordcraft-cli` / `deckcraft-cli`, create a `.bak` backup, and safely merge the MCP servers into your config (`antigravity`, `claude-code`, `claude-desktop`, or `cursor`):
 
 - **Headless Sandboxed (Recommended):** Starts `wordcraft-cli mcp` and `deckcraft-cli mcp` with `--automation-read-root`, `--automation-write-root`, and `--author`. See [.agents/mcp_config.headless.example.json](./.agents/mcp_config.headless.example.json).
 - **Live GUI Bridge:** Attaches `mcp --connect <HOST:PORT>` (e.g. `127.0.0.1:7990`) to an open ArtCraft desktop window. Never combine `--connect` with `--automation-*-root`. See [.agents/mcp_config.bridge.example.json](./.agents/mcp_config.bridge.example.json).

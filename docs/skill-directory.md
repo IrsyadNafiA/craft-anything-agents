@@ -8,7 +8,7 @@ Complete index of promoted capabilities in **`craft-anything-agents`** under `.a
 
 | Skill | Invocation | Purpose |
 | :--- | :--- | :--- |
-| [setup-artcraft](../.agents/skills/setup-artcraft/SKILL.md) | User-invoked (`/setup-artcraft`) | Detect `wordcraft-cli` / `deckcraft-cli`, configure MCP (sandboxed or live bridge), and verify runtime command discovery. |
+| [setup-artcraft](../.agents/skills/setup-artcraft/SKILL.md) | User-invoked (`/setup-artcraft`) | Accept user ArtCraft path, auto-detect `wordcraft-cli` / `deckcraft-cli` via `configure-mcp.mjs`, safely merge MCP config, and verify runtime command discovery. |
 
 ### WordCraft — `.docx` Documents (Model-Invoked)
 
