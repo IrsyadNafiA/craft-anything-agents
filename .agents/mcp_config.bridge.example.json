@@ -1,0 +1,22 @@
+{
+  "mcpServers": {
+    "wordcraft": {
+      "command": "wordcraft-cli",
+      "args": [
+        "mcp",
+        "--author",
+        "AI Agent",
+        "--connect",
+        "127.0.0.1:7980"
+      ]
+    },
+    "deckcraft": {
+      "command": "deckcraft-cli",
+      "args": [
+        "mcp",
+        "--connect",
+        "127.0.0.1:7990"
+      ]
+    }
+  }
+}

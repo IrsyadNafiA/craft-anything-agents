@@ -1,0 +1,16 @@
+{
+  "name": "craft-anything-agents",
+  "version": "0.1.0",
+  "description": "Cross-agent skills, rules, and subagents for the ArtCraft pure-Rust productivity suite (WordCraft and DeckCraft).",
+  "private": true,
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/IrsyadNafiA/craft-anything-agents.git"
+  },
+  "scripts": {
+    "validate": "node scripts/validate-repo.mjs",
+    "test": "node --test tests/repo.test.mjs"
+  },
+  "license": "MIT"
+}

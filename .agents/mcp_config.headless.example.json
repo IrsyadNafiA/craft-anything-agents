@@ -1,0 +1,26 @@
+{
+  "mcpServers": {
+    "wordcraft": {
+      "command": "wordcraft-cli",
+      "args": [
+        "mcp",
+        "--author",
+        "AI Agent",
+        "--automation-read-root",
+        "/absolute/path/to/workspace/docs",
+        "--automation-write-root",
+        "/absolute/path/to/workspace/out"
+      ]
+    },
+    "deckcraft": {
+      "command": "deckcraft-cli",
+      "args": [
+        "mcp",
+        "--automation-read-root",
+        "/absolute/path/to/workspace/decks",
+        "--automation-write-root",
+        "/absolute/path/to/workspace/out"
+      ]
+    }
+  }
+}
