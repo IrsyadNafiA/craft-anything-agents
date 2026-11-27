@@ -16,6 +16,7 @@ Read [references/diagram-styling.md](./references/diagram-styling.md) for stylin
 ## Why This Skill Exists
 
 WordCraft and DeckCraft do **not** render raw SVG or plain Mermaid code blocks into vector graphics automatically — they embed **PNG/JPEG** images cleanly (`insert.picture` / `insert_picture`).
+ASCII/Unicode box-drawing or arrow-chain block/interface diagrams inside `.docx`/`.pptx` (including appendices) should also be converted to Mermaid and rendered as white-background PNGs instead of remaining as fragile monospace text.
 
 ## Workflow
 
@@ -44,3 +45,4 @@ Defaults: `--bg FFFFFF` (pure white background) and `--scale 2` (crisp retina re
 1. Confirm each output `.png` exists, is non-empty, and starts with valid PNG bytes (`--dry-run` previews targets without writing).
 2. Visually inspect the rendered PNG (or verify white background & zero clipped labels).
 3. Embed directly into WordCraft (`insert.picture`) or DeckCraft (`insert_picture`), keeping outputs inside `--automation-write-root` when sandboxed.
+4. Audit the target deliverable (e.g., via `inspect_document`) to confirm zero unconverted Mermaid code blocks or ASCII/box-drawing diagram paragraphs remain in body sections or appendices.

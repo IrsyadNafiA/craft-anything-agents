@@ -27,7 +27,7 @@ Complete index of all **17 promoted skills**, **3 workspace rules**, and **2 sub
 
 | Skill | Invocation | Purpose |
 | :--- | :--- | :--- |
-| [craft-template](../.agents/skills/craft-template/SKILL.md) | Model-invoked | Start from 6 starter blueprints, fill user `.dotx`/`.potx`/`.thmx`/`.deckcraft` templates (BYOT), or save reusable templates (`file.saveTemplate`). |
+| [craft-template](../.agents/skills/craft-template/SKILL.md) | Model-invoked | Start from 7 starter blueprints (including `Laporan Kuliah` `.dotx`), fill user `.dotx`/`.potx`/`.thmx`/`.deckcraft` templates (BYOT), or save reusable templates (`file.saveTemplate`). |
 | [mermaid-render](../.agents/skills/mermaid-render/SKILL.md) | Model-invoked | Automatically render Mermaid flow diagrams to high-DPI white-background (`#FFFFFF`) PNGs for `.docx`, `.pptx`, and docs. |
 
 ### WordCraft — `.docx` Documents (Model-Invoked)

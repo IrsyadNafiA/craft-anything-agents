@@ -14,10 +14,12 @@ Verify these criteria using `inspect_document` before finalizing any authored `.
 - [ ] Multi-page documents include a subtle header (document title/section) and footer (page numbers / confidentiality or date).
 - [ ] Margins and line spacing are consistent across all sections.
 
-## 3. Tables & Callouts
+## 3. Tables, Figures & Diagrams
 - [ ] Every data table has a clearly styled header row.
 - [ ] Numeric columns are right-aligned (or decimal-aligned); text columns are left-aligned.
 - [ ] Long tables do not split awkwardly without repeating headers where supported.
+- [ ] Zero unconverted ASCII/box-drawing/arrow-chain diagrams or raw Mermaid source blocks remain in body sections or appendices (all diagrams rendered to white-background PNGs unless raw source was explicitly requested).
+- [ ] When Lists of Tables/Figures are requested, every table caption sits above the table (`Caption Tabel`), every figure caption sits below the image (`Caption Gambar`), and every list entry resolves to an accurate page number.
 
 ## 4. Language & Content Completeness
 - [ ] Content language matches the user prompt's language (e.g., Bahasa Indonesia or English) consistently throughout headings, body, headers, and footers.

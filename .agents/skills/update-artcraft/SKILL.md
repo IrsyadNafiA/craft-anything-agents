@@ -11,6 +11,8 @@ disable-model-invocation: true
 
 Check installed **WordCraft** / **DeckCraft** CLI versions against `storytold/wordcraft` and `storytold/deckcraft` GitHub Releases, optionally apply verified updates with `.old` backups, and check `craft-anything-agents` skill updates.
 
+> **Scope Guard:** `/update-artcraft` is for updating ArtCraft CLI binaries and skills, **not** editing user `.docx`/`.pptx` files. If the user invokes `/update-artcraft` while asking to modify a document or presentation, briefly clarify and route to `wordcraft-author` / `wordcraft-review` / `deckcraft-author` (or `/ask-craft`) instead of running binary updates.
+
 ## Steps
 
 ### 1. Check Versions Safely (`--check-only`)

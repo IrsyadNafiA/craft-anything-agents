@@ -71,8 +71,6 @@ flowchart LR
   CAVE["/caveman (Chat Token Compression)"] -. "excludes .docx/.pptx prose" .-> IMPL
 ```
 
-Rendered white-background (`#FFFFFF`) PNG preview: ![Overview Workflow Diagram](./docs/assets/overview-flow.png)
-
 ---
 
 ## Skill Index (17 Skills)
@@ -100,7 +98,7 @@ Rendered white-background (`#FFFFFF`) PNG preview: ![Overview Workflow Diagram](
 
 | Skill | Invocation | Purpose |
 | :--- | :--- | :--- |
-| [craft-template](./.agents/skills/craft-template/SKILL.md) | Model-invoked | Start from 6 starter blueprints, fill user `.dotx`/`.potx`/`.thmx`/`.deckcraft` templates, or save templates. |
+| [craft-template](./.agents/skills/craft-template/SKILL.md) | Model-invoked | Start from 7 starter blueprints (including `Laporan Kuliah` `.dotx`), fill user `.dotx`/`.potx`/`.thmx`/`.deckcraft` templates, or save templates. |
 | [mermaid-render](./.agents/skills/mermaid-render/SKILL.md) | Model-invoked | Auto-render Mermaid flow diagrams to high-DPI white-background (`#FFFFFF`) PNGs for `.docx`/`.pptx`/docs. |
 
 ### WordCraft (`.docx`) (Model-Invoked)

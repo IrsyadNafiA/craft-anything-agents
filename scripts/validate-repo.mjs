@@ -98,7 +98,13 @@ function checkRelativeLinks(filePath) {
     const targetWithoutAnchor = rawTarget.split('#')[0];
     if (!targetWithoutAnchor) continue;
 
-    const resolved = path.resolve(path.dirname(filePath), targetWithoutAnchor);
+    let decodedTarget = targetWithoutAnchor;
+    try {
+      decodedTarget = decodeURIComponent(targetWithoutAnchor);
+    } catch {
+      // keep raw if malformed percent-encoding
+    }
+    const resolved = path.resolve(path.dirname(filePath), decodedTarget);
     if (!fs.existsSync(resolved)) {
       fail(`${relFile}: broken relative link -> ${rawTarget}`);
     }

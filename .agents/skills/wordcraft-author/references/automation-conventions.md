@@ -9,6 +9,9 @@ Distilled from `midasmatterhorn/artcraft-skills` and live WordCraft MCP verifica
 - **TOC timing:** Insert `references.toc` after headings exist (or position the caret at the target TOC paragraph with `caret.set` and run `references.toc` + `references.updateToc`).
 - **Clean pagination:** Prefer `para.pageBreakBefore: { value: true }` on chapter headings over stacking blank paragraphs.
 - **Single-undo text cleanup:** Use `para.removeExtraSpaces`, `para.removeBlank`, `para.convertBreaks`, or `para.spacesToIndent` with `{"scope": "all"}` instead of retyping.
+- **Multiple front-matter lists (`Daftar Isi` + `Daftar Tabel` + `Daftar Gambar`):** `references.toc` manages a single document-wide TOC field (calling it twice overwrites the existing TOC in place), and `references.tableOfFigures` skips alphanumeric appendix numbers (e.g., `Gambar B.1`). Use `references.toc` exclusively for the Table of Contents; build List of Tables and List of Figures by placing `insert.bookmark` on each `Caption Tabel` / `Caption Gambar` paragraph and inserting `TOC 1` entries with a right-aligned dot-leader tab stop (`para.tabs: [{ pos: <usableWidthPt>, align: "right", leader: "dot" }]`) plus `insert.crossReference { to: "bookmark", show: "page" }`.
+- **Two-line chapter headings that flatten in TOC:** For academic 2-line chapter titles (`BAB I` / `PENDAHULUAN`), put both lines in a single `Heading 1` paragraph separated by `text.lineBreak {}` instead of two `Heading 1` paragraphs, so body pages render 2 centered lines while `DAFTAR ISI` flattens cleanly to one line.
+- **Multi-section footer isolation:** When switching from front-matter Roman numerals (bottom-center) to main-body Arabic numerals (top-right, start `1`), explicitly override the main-body section footer (non-inherited) so front-matter Roman numerals do not bleed into the main body, then call `insert.closeHeader {}`.
 
 ## 2. Verification & Font Checks
 

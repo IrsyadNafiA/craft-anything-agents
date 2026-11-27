@@ -12,7 +12,8 @@
    - Always call `caret.docEnd` after `insert_table` before inserting subsequent blocks.
 
 4. **Closed-Loop Verification:**
-   - Always run `inspect_document` after authoring or reviewing a `.docx`, and run `file.strictReport {}` / `--strict` before delivering PDF/PNG exports.
+   - Always run `inspect_document` after authoring or reviewing a `.docx` to confirm style integrity and **zero unconverted raw Mermaid or ASCII/box-drawing diagram blocks** (including appendices).
+   - Always run `font.missing {}` and `file.strictReport {}` / `--strict` before delivering PDF/PNG exports.
 
 5. **Language Fidelity:**
    - Author and copyedit target documents in the exact language requested by the user (never apply `/caveman` compression inside `.docx` content).

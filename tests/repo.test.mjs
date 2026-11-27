@@ -152,17 +152,27 @@ test('README.md and docs/workflows.md include Mermaid flows, PNG previews, and R
   }
 });
 
-test('craft-template ships all 6 starter blueprints under resources/', () => {
+test('craft-template ships all 7 starter blueprints under resources/ plus Laporan Kuliah assets', () => {
   const resDir = path.join(ROOT, '.agents', 'skills', 'craft-template', 'resources');
   const files = fs.readdirSync(resDir).sort();
   assert.deepEqual(files, [
     'academic-report.md',
     'business-proposal.md',
     'executive-deck.md',
+    'laporan-kuliah.md',
     'poster-a3.md',
     'sop-runbook.md',
     'technical-spec.md',
   ]);
+
+  const dotxPath = path.join(ROOT, '.agents', 'skills', 'craft-template', 'templates', 'Laporan Kuliah.dotx');
+  assert.equal(fs.existsSync(dotxPath), true, 'Missing Laporan Kuliah.dotx template');
+  assert.ok(fs.statSync(dotxPath).size > 0, 'Laporan Kuliah.dotx should be non-empty');
+
+  const logoPath = path.join(ROOT, '.agents', 'skills', 'craft-template', 'assets', 'iteba-logo.png');
+  assert.equal(fs.existsSync(logoPath), true, 'Missing iteba-logo.png asset');
+  const pngMagic = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+  assert.equal(fs.readFileSync(logoPath).subarray(0, 8).equals(pngMagic), true, 'Invalid PNG header on iteba-logo.png');
 });
 
 test('render-mermaid.mjs extracts blocks, defaults to #FFFFFF, and respects --offline', () => {
