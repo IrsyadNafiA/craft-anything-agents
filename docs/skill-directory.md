@@ -1,6 +1,6 @@
 # Skill, Rule & Subagent Directory
 
-Complete index of all **17 promoted skills**, **3 workspace rules**, and **2 subagents** in **`craft-anything-agents`** under `.agents/`.
+Complete index of all **19 promoted skills**, **3 workspace rules**, and **2 subagents** in **`craft-anything-agents`** under `.agents/`.
 
 ## 1. Skills (`.agents/skills/`)
 
@@ -23,12 +23,14 @@ Complete index of all **17 promoted skills**, **3 workspace rules**, and **2 sub
 | [implement](../.agents/skills/implement/SKILL.md) | User-invoked (`/implement`) | Execute an ArtCraft spec or ticket graph via WordCraft/DeckCraft/Template/Mermaid skills with mandatory QA gates. |
 | [retro](../.agents/skills/retro/SKILL.md) | User-invoked (`/retro`) | Audit post-session ArtCraft friction and propose prioritized fixes to skills, rules, or scripts. |
 
-### Templating & Visual Diagrams (Model-Invoked)
+### Templating, Visual Diagrams & Academic Posters (Model-Invoked)
 
 | Skill | Invocation | Purpose |
 | :--- | :--- | :--- |
 | [craft-template](../.agents/skills/craft-template/SKILL.md) | Model-invoked | Start from 7 starter blueprints (including `Laporan Kuliah` `.dotx`), fill user `.dotx`/`.potx`/`.thmx`/`.deckcraft` templates (BYOT), or save reusable templates (`file.saveTemplate`). |
 | [mermaid-render](../.agents/skills/mermaid-render/SKILL.md) | Model-invoked | Automatically render Mermaid flow diagrams to high-DPI white-background (`#FFFFFF`) PNGs for `.docx`, `.pptx`, and docs. |
+| [draw](../.agents/skills/draw/SKILL.md) | Model-invoked | Create, edit, and batch-convert vector graphics and diagrams (ODG, SVG, PDF, PNG) using LibreOffice Draw (`soffice` CLI & Python UNO). |
+| [latex-posters](../.agents/skills/latex-posters/SKILL.md) | Model-invoked | Create academic/conference research posters in LaTeX (`beamerposter`, `tikzposter`, `baposter`) with Poppler PDF preflight (`review_poster.sh`). |
 
 ### WordCraft — `.docx` Documents (Model-Invoked)
 

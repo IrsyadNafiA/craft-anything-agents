@@ -38,16 +38,16 @@ function createMockCliFiles(dir, names) {
   }
 }
 
-test('repository validator passes cleanly for all 17 skills', () => {
+test('repository validator passes cleanly for all 19 skills', () => {
   const out = execFileSync(process.execPath, [path.join(ROOT, 'scripts', 'validate-repo.mjs')], {
     cwd: ROOT,
     encoding: 'utf8',
   });
   assert.match(out, /All checks PASSED\./);
-  assert.match(out, /Promoted skills checked\s*:\s*17/);
+  assert.match(out, /Promoted skills checked\s*:\s*19/);
 });
 
-test('all 17 skills exist flat under .agents/skills/ and user-invoked skills sync disable-model-invocation + openai.yaml', () => {
+test('all 19 skills exist flat under .agents/skills/ and user-invoked skills sync disable-model-invocation + openai.yaml', () => {
   const skillsDir = path.join(ROOT, '.agents', 'skills');
   const entries = fs
     .readdirSync(skillsDir, { withFileTypes: true })
@@ -62,8 +62,10 @@ test('all 17 skills exist flat under .agents/skills/ and user-invoked skills syn
     'deckcraft-author',
     'deckcraft-export',
     'deckcraft-visual-qa',
+    'draw',
     'grill-with-docs',
     'implement',
+    'latex-posters',
     'mermaid-render',
     'retro',
     'setup-artcraft',
@@ -115,7 +117,7 @@ test('.claude-plugin manifests match .agents/skills/* and point to IrsyadNafiA/c
   assert.equal(plugin.repository, 'https://github.com/IrsyadNafiA/craft-anything-agents');
   assert.equal(marketplace.name, 'craft-anything-agents');
   assert.equal(marketplace.plugins[0].name, 'craft-anything-skills');
-  assert.equal(plugin.skills.length, 17);
+  assert.equal(plugin.skills.length, 19);
   assert.deepEqual([...plugin.skills].sort(), [...marketplace.plugins[0].skills].sort());
 });
 
@@ -133,6 +135,8 @@ test('README.md and docs/workflows.md include Mermaid flows, PNG previews, and R
     'rafaelghif/antigravity-agents-core',
     'midasmatterhorn/artcraft-skills',
     'JuliusBrussee/caveman',
+    'K-Dense-AI/scientific-agent-skills',
+    'diegosouzapw/awesome-omni-skill',
   ]) {
     assert.ok(readme.includes(credit), `README.md missing credit for ${credit}`);
   }
@@ -173,6 +177,29 @@ test('craft-template ships all 7 starter blueprints under resources/ plus Lapora
   assert.equal(fs.existsSync(logoPath), true, 'Missing iteba-logo.png asset');
   const pngMagic = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
   assert.equal(fs.readFileSync(logoPath).subarray(0, 8).equals(pngMagic), true, 'Invalid PNG header on iteba-logo.png');
+});
+
+test('latex-posters and draw skills ship expected assets, references, and preflight script', () => {
+  const posterRoot = path.join(ROOT, '.agents', 'skills', 'latex-posters');
+  const assets = fs.readdirSync(path.join(posterRoot, 'assets')).sort();
+  assert.deepEqual(assets, [
+    'baposter_template.tex',
+    'beamerposter_template.tex',
+    'poster_quality_checklist.md',
+    'tikzposter_template.tex',
+  ]);
+  const refs = fs.readdirSync(path.join(posterRoot, 'references')).filter((f) => f.endsWith('.md'));
+  assert.equal(refs.length, 9);
+  const scripts = fs.readdirSync(path.join(posterRoot, 'scripts')).sort();
+  assert.deepEqual(scripts, ['review_poster.sh']);
+
+  const drawSkill = fs.readFileSync(path.join(ROOT, '.agents', 'skills', 'draw', 'SKILL.md'), 'utf8');
+  assert.match(drawSkill, /^---\r?\nname:\s*draw\r?\n/);
+  assert.ok(drawSkill.split(/\r?\n/).length <= 180, 'draw/SKILL.md should stay <= 180 lines');
+
+  const posterSkill = fs.readFileSync(path.join(posterRoot, 'SKILL.md'), 'utf8');
+  assert.match(posterSkill, /^---\r?\nname:\s*latex-posters\r?\n/);
+  assert.ok(posterSkill.split(/\r?\n/).length <= 180, 'latex-posters/SKILL.md should stay <= 180 lines');
 });
 
 test('render-mermaid.mjs extracts blocks, defaults to #FFFFFF, and respects --offline', () => {

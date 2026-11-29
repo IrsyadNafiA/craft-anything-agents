@@ -1,0 +1,3 @@
+interface:
+  display_name: "LaTeX Posters"
+  short_description: "Create academic research posters in LaTeX (beamerposter, tikzposter, baposter) with Poppler PDF preflight"

@@ -2,14 +2,14 @@
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "craft-anything-agents",
   "version": "0.3.0",
-  "description": "Marketplace catalog for Craft Anything Agents (WordCraft, DeckCraft, Main Flow, Templating, Mermaid PNG rendering, Updater, and Caveman).",
+  "description": "Marketplace catalog for Craft Anything Agents (WordCraft, DeckCraft, Main Flow, Templating, Mermaid PNG rendering, LaTeX Posters, LibreOffice Draw, Updater, and Caveman).",
   "owner": {
     "name": "IrsyadNafiA"
   },
   "plugins": [
     {
       "name": "craft-anything-skills",
-      "description": "Composable agent skills for WordCraft (.docx), DeckCraft (.pptx), Main Flow orchestration, templating, Mermaid PNG rendering, and Caveman token optimization.",
+      "description": "Composable agent skills for WordCraft (.docx), DeckCraft (.pptx), Main Flow orchestration, templating, Mermaid PNG rendering, LaTeX research posters, LibreOffice Draw graphics, and Caveman token optimization.",
       "source": "./",
       "category": "productivity",
       "version": "0.3.0",
@@ -20,8 +20,10 @@
         "./.agents/skills/deckcraft-author",
         "./.agents/skills/deckcraft-export",
         "./.agents/skills/deckcraft-visual-qa",
+        "./.agents/skills/draw",
         "./.agents/skills/grill-with-docs",
         "./.agents/skills/implement",
+        "./.agents/skills/latex-posters",
         "./.agents/skills/mermaid-render",
         "./.agents/skills/retro",
         "./.agents/skills/setup-artcraft",

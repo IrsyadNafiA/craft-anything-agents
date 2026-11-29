@@ -1,0 +1,3 @@
+interface:
+  display_name: "LibreOffice Draw"
+  short_description: "Create, edit, and batch-convert vector graphics and diagrams (ODG, SVG, PDF, PNG) with LibreOffice Draw"

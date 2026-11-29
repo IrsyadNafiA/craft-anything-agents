@@ -4,7 +4,7 @@
 
 Composable `.agents/` workflows built for the open-source **ArtCraft** suite ([getartcraft.com](https://getartcraft.com) · `storytold/wordcraft`, `storytold/deckcraft`), combining Antigravity-native `.agents/` structure with cross-agent skill compatibility (`npx skills`, Claude Code plugins, Codex `agents/openai.yaml`, and Cursor).
 
-**Scope (17 Skills):** **WordCraft** (`.docx`), **DeckCraft** (`.pptx` / `.deckcraft`), **Templating** (`craft-template`), **White-Background Mermaid PNG Rendering** (`mermaid-render`), **The Main Flow** (`ask-craft`, `grill-with-docs`, `to-spec`, `to-tickets`, `implement`, `retro`), **`update-artcraft`**, and **`caveman`** chat token compression — running on a **Hybrid (MCP-first + CLI fallback)** execution model.
+**Scope (19 Skills):** **WordCraft** (`.docx`), **DeckCraft** (`.pptx` / `.deckcraft`), **Templating** (`craft-template`), **White-Background Mermaid PNG Rendering** (`mermaid-render`), **LaTeX Research Posters** (`latex-posters`), **LibreOffice Draw Vector Graphics** (`draw`), **The Main Flow** (`ask-craft`, `grill-with-docs`, `to-spec`, `to-tickets`, `implement`, `retro`), **`update-artcraft`**, and **`caveman`** chat token compression — running on a **Hybrid (MCP-first + CLI fallback)** execution model.
 
 ---
 
@@ -73,7 +73,7 @@ flowchart LR
 
 ---
 
-## Skill Index (17 Skills)
+## Skill Index (19 Skills)
 
 ### Setup, Maintenance & Token Optimization (User-Invoked)
 
@@ -94,12 +94,14 @@ flowchart LR
 | [implement](./.agents/skills/implement/SKILL.md) | User-invoked (`/implement`) | Execute specs/tickets step-by-step via WordCraft, DeckCraft, Template, and Mermaid skills with QA gates. |
 | [retro](./.agents/skills/retro/SKILL.md) | User-invoked (`/retro`) | Audit post-session friction and propose prioritized improvements to skills, rules, or scripts. |
 
-### Templating & Visual Diagrams (Model-Invoked)
+### Templating, Visual Diagrams & Academic Posters (Model-Invoked)
 
 | Skill | Invocation | Purpose |
 | :--- | :--- | :--- |
 | [craft-template](./.agents/skills/craft-template/SKILL.md) | Model-invoked | Start from 7 starter blueprints (including `Laporan Kuliah` `.dotx`), fill user `.dotx`/`.potx`/`.thmx`/`.deckcraft` templates, or save templates. |
 | [mermaid-render](./.agents/skills/mermaid-render/SKILL.md) | Model-invoked | Auto-render Mermaid flow diagrams to high-DPI white-background (`#FFFFFF`) PNGs for `.docx`/`.pptx`/docs. |
+| [draw](./.agents/skills/draw/SKILL.md) | Model-invoked | Create, edit, and batch-convert vector graphics/diagrams (ODG, SVG, PDF, PNG) via LibreOffice Draw (`soffice` CLI + Python UNO). |
+| [latex-posters](./.agents/skills/latex-posters/SKILL.md) | Model-invoked | Build conference/research posters in LaTeX (`beamerposter`, `tikzposter`, `baposter`) with Poppler PDF preflight (`review_poster.sh`). |
 
 ### WordCraft (`.docx`) (Model-Invoked)
 
@@ -142,6 +144,8 @@ This repository stands on the shoulders of these open-source projects and refere
 - **Antigravity `.agents/` Architecture:** [`rafaelghif/antigravity-agents-core`](https://github.com/rafaelghif/antigravity-agents-core) — Reference layout for `.agents/skills/`, `.agents/rules/`, `.agents/agents/`, cross-platform installers, and Node validation tests.
 - **ArtCraft Automation Conventions:** [`midasmatterhorn/artcraft-skills`](https://github.com/midasmatterhorn/artcraft-skills) — Verified WordCraft & DeckCraft operational surfaces, `--strict` checks, coordinate/index conventions, and format limitations.
 - **Token Optimization:** [`JuliusBrussee/caveman`](https://github.com/JuliusBrussee/caveman) — Inspiration for the `/caveman` terse communication compression skill.
+- **Scientific LaTeX Posters:** [`K-Dense-AI/scientific-agent-skills`](https://github.com/K-Dense-AI/scientific-agent-skills) — Upstream source of the `latex-posters` templates, design guides, and Poppler preflight (`arXiv:2609.00065`).
+- **Vector Graphics & ODG Automation:** [`diegosouzapw/awesome-omni-skill`](https://github.com/diegosouzapw/awesome-omni-skill) — Upstream source of the LibreOffice `draw` vector graphics & format-conversion skill.
 
 ---
 

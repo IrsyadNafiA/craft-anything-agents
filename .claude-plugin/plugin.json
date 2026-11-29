@@ -2,7 +2,7 @@
   "$schema": "https://json.schemastore.org/claude-code-plugin.json",
   "name": "craft-anything-skills",
   "version": "0.3.0",
-  "description": "Composable agent skills for the ArtCraft pure-Rust productivity suite (WordCraft, DeckCraft, Main Flow, Templating, Mermaid PNG rendering, Updater, and Caveman).",
+  "description": "Composable agent skills for the ArtCraft pure-Rust productivity suite (WordCraft, DeckCraft, Main Flow, Templating, Mermaid PNG rendering, LaTeX Posters, LibreOffice Draw, Updater, and Caveman).",
   "author": {
     "name": "IrsyadNafiA",
     "url": "https://github.com/IrsyadNafiA/craft-anything-agents"
@@ -16,8 +16,10 @@
     "./.agents/skills/deckcraft-author",
     "./.agents/skills/deckcraft-export",
     "./.agents/skills/deckcraft-visual-qa",
+    "./.agents/skills/draw",
     "./.agents/skills/grill-with-docs",
     "./.agents/skills/implement",
+    "./.agents/skills/latex-posters",
     "./.agents/skills/mermaid-render",
     "./.agents/skills/retro",
     "./.agents/skills/setup-artcraft",
