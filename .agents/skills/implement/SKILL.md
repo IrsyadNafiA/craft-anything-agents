@@ -13,6 +13,7 @@ Execute an agreed ArtCraft deliverable specification (`docs/specs/*.md`) or tick
 
 ## Rules
 
+0. **Pre-Flight Readiness Gate:** Follow `.agents/rules/preflight-routing.md` — confirm the matching domain skill(s) are loaded and required MCP servers (`mcp_config.json` / active session) or local CLI binaries (`wordcraft-cli`, `deckcraft-cli`, `pdflatex`, `soffice`, `mmdc`) are ready before mutating deliverables; stop and present suggestions if missing.
 1. **Respect the Spec:** Never alter locked Single Source of Truth numbers, pinouts, BoM totals, or constraints silently. If a spec gap appears, stop and ask the user (or `/grill-with-docs`).
 2. **Delegate by App & Stage:**
    - Templates & blueprints -> follow `craft-template` (`.dotx`/`.potx`/`.thmx` or `./resources/`).

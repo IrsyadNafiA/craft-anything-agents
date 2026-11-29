@@ -45,6 +45,7 @@ test('repository validator passes cleanly for all 19 skills', () => {
   });
   assert.match(out, /All checks PASSED\./);
   assert.match(out, /Promoted skills checked\s*:\s*19/);
+  assert.match(out, /Workspace rules checked\s*:\s*4/);
 });
 
 test('all 19 skills exist flat under .agents/skills/ and user-invoked skills sync disable-model-invocation + openai.yaml', () => {
@@ -200,6 +201,17 @@ test('latex-posters and draw skills ship expected assets, references, and prefli
   const posterSkill = fs.readFileSync(path.join(posterRoot, 'SKILL.md'), 'utf8');
   assert.match(posterSkill, /^---\r?\nname:\s*latex-posters\r?\n/);
   assert.ok(posterSkill.split(/\r?\n/).length <= 180, 'latex-posters/SKILL.md should stay <= 180 lines');
+});
+
+test('preflight-routing workspace rule covers all checkpoints, mcp_config.json, and non-MCP CLIs within size limit', () => {
+  const rulePath = path.join(ROOT, '.agents', 'rules', 'preflight-routing.md');
+  assert.equal(fs.existsSync(rulePath), true, 'Missing preflight-routing.md rule');
+  const size = fs.statSync(rulePath).size;
+  assert.ok(size > 0 && size <= 24_000, `preflight-routing.md size (${size}) must be within 24,000 bytes`);
+  const content = fs.readFileSync(rulePath, 'utf8');
+  for (const token of ['/grill-me', 'mcp_config.json', '/setup-artcraft', 'pdflatex', 'soffice']) {
+    assert.ok(content.includes(token), `preflight-routing.md missing "${token}"`);
+  }
 });
 
 test('render-mermaid.mjs extracts blocks, defaults to #FFFFFF, and respects --offline', () => {

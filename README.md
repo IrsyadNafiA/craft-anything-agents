@@ -123,7 +123,7 @@ flowchart LR
 
 ## Workspace Rules & Subagents (`.agents/`)
 
-- **Rules:** [artcraft-safety.md](./.agents/rules/artcraft-safety.md), [wordcraft-standards.md](./.agents/rules/wordcraft-standards.md), [deckcraft-standards.md](./.agents/rules/deckcraft-standards.md)
+- **Rules:** [artcraft-safety.md](./.agents/rules/artcraft-safety.md), [preflight-routing.md](./.agents/rules/preflight-routing.md), [wordcraft-standards.md](./.agents/rules/wordcraft-standards.md), [deckcraft-standards.md](./.agents/rules/deckcraft-standards.md)
 - **Subagents:** [doc-reviewer.md](./.agents/agents/doc-reviewer.md), [deck-visual-auditor.md](./.agents/agents/deck-visual-auditor.md)
 
 ---

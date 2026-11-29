@@ -1,6 +1,6 @@
 # Skill, Rule & Subagent Directory
 
-Complete index of all **19 promoted skills**, **3 workspace rules**, and **2 subagents** in **`craft-anything-agents`** under `.agents/`.
+Complete index of all **19 promoted skills**, **4 workspace rules**, and **2 subagents** in **`craft-anything-agents`** under `.agents/`.
 
 ## 1. Skills (`.agents/skills/`)
 
@@ -55,6 +55,7 @@ Complete index of all **19 promoted skills**, **3 workspace rules**, and **2 sub
 | Rule | Scope |
 | :--- | :--- |
 | [artcraft-safety.md](../.agents/rules/artcraft-safety.md) | Hybrid MCP-first + CLI fallback, runtime discovery, `--connect` vs. sandbox roots, read/write roots, and white-BG Mermaid PNG generation. |
+| [preflight-routing.md](../.agents/rules/preflight-routing.md) | Universal pre-flight skill activation, MCP/`mcp_config.json`/CLI readiness checks, and stop-and-suggest checkpoints (including post-`/grill-me`) across all 19 skills. |
 | [wordcraft-standards.md](../.agents/rules/wordcraft-standards.md) | Mandatory Track Changes + attribution, semantic styles, `insert.closeHeader`/`caret.docEnd` safety, `inspect_document` + `--strict` loop, and formal prose guardrail. |
 | [deckcraft-standards.md](../.agents/rules/deckcraft-standards.md) | Master-first slide construction, 0-based indexing & `.deckcraft` master format, speaker notes, and closed-loop PNG Visual QA before export. |
 

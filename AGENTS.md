@@ -5,7 +5,7 @@ This repository provides composable, cross-agent skills (`SKILL.md` + `agents/op
 ## 1. Repository Layout
 
 - `.agents/skills/<skill-name>/` — Promoted skills (`setup-artcraft`, `update-artcraft`, `caveman`, `craft-template`, `mermaid-render`, `draw`, `latex-posters`, Main Flow `ask-craft`/`grill-with-docs`/`to-spec`/`to-tickets`/`implement`/`retro`, `wordcraft-*`, `deckcraft-*`), each with `SKILL.md`, `agents/openai.yaml`, and optional `references/` / `resources/` / `scripts/`.
-- `.agents/rules/` — Concise workspace rules automatically loaded by Antigravity (`artcraft-safety.md`, `wordcraft-standards.md`, `deckcraft-standards.md`). Each rule file must stay under 24,000 bytes.
+- `.agents/rules/` — Concise workspace rules automatically loaded by Antigravity (`artcraft-safety.md`, `preflight-routing.md`, `wordcraft-standards.md`, `deckcraft-standards.md`). Each rule file must stay under 24,000 bytes.
 - `.agents/agents/` — Specialized subagent definitions (`doc-reviewer.md`, `deck-visual-auditor.md`).
 - `.agents/mcp_config.headless.example.json` & `.agents/mcp_config.bridge.example.json` — Reference MCP templates.
 - `.claude-plugin/` — Claude Code plugin (`plugin.json`) and marketplace (`marketplace.json`) manifests.
@@ -26,6 +26,7 @@ Every promoted skill lives at `.agents/skills/<skill-name>/SKILL.md`:
 4. **Mode Safety:** Never combine `--connect <HOST:PORT>` (live GUI bridge) with `--automation-read-root` or `--automation-write-root` (headless sandbox flags).
 5. **Non-Destructive Review:** Any skill modifying existing user `.docx` files must enforce Track Changes (`review.trackChanges`) and explicit `--author` attribution (`--author`, `review.setAuthor`, or `file.setAuthor`).
 6. **Language & Caveman Guardrail:** Repository files are written in English; agents author target documents and decks in whatever language the user requests and never apply `/caveman` compression inside `.docx` or `.pptx` content.
+7. **Pre-Flight Skill & MCP Gate:** Before executing deliverables (especially after generic flows like `/grill-me`), follow [.agents/rules/preflight-routing.md](./.agents/rules/preflight-routing.md) — verify the matching skill is loaded plus MCP/`mcp_config.json`/CLI readiness, and stop to suggest next steps if anything is missing or after planning finishes.
 
 ## 3. Keeping Manifests & Docs in Sync
 
