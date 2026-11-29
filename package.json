@@ -1,6 +1,6 @@
 {
   "name": "craft-anything-agents",
-  "version": "0.1.0",
+  "version": "0.3.0",
   "description": "Cross-agent skills, rules, and subagents for the ArtCraft pure-Rust productivity suite (WordCraft and DeckCraft).",
   "private": true,
   "type": "module",
